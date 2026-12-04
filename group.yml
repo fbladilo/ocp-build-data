@@ -3,12 +3,17 @@ csv_namespace: external-secrets-operator
 product: external-secrets-operator
 version: 1.1.2
 
+# Temporary ART-26904 test: advertise the shared channel without changing ESO source.
+operator_channel_stable: extra
+operator_stable_channel_name: stable-v1
+
 vars:
   GO_LATEST: "1.25"
   GO_EXTRA: "1.25"
   MAJOR: 4
   MINOR: 22
-  FBC_ENABLE_MID_STREAM_REWIRE: true
+  FBC_ENABLE_MID_STREAM_REWIRE: false
+  FBC_SHARED_CHANNEL_LATEST_MINOR_ONLY: true
 
 arches:
 - x86_64
@@ -36,9 +41,6 @@ konflux:
 OCP_TARGET_VERSIONS: [
   "4.18",
   "4.19",
-  "4.20",
-  "4.21",
-  "4.22",
 ]
 
 assemblies:
